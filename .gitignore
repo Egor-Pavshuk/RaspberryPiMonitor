@@ -1,0 +1,98 @@
+## Build results
+bin/
+obj/
+
+## User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## VS Code
+.vscode/
+
+## Rider
+.idea/
+*.sln.iml
+
+## Visual Studio for Mac
+*.pidb
+*.userprefs
+
+## ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+## DotCover
+*.dotCover
+
+## Log files
+*.log
+
+## OS files
+.DS_Store
+Thumbs.db
+
+## .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Publish output
+publish/
+*.publishsettings
+
+## Runtime
+*.exe
+*.dll
+*.pdb
+
+## VS environment
+.vs/
+
+## Global JSON
+global.json
+
+## Secret files
+secrets.json
+
+## Test Results
+TestResults/
+*.coverage
+*.coveragexml
+
+## Paket
+.paket/
+paket-files/
+
+## Nuke
+.nuke/
+
+## ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+## JetBrains Rider
+.idea/
+
+## Local NuGet packages
+*.nupkg
+*.snupkg
+*.nuspec
+*.symbols.nupkg
+
+## Others
+*.dbmdl
+*.bak
+*.sql
+*.sqlite
+*.mdf
+*.ldf
+*.jfm
+
+## Logs and telemetry
+*.tlog
+*.svclog
+
+## Temporary files
+*.tmp
+*.temp

@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36119.2 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RaspberryPiData.Agent", "RaspberryPiData.Agent\RaspberryPiData.Agent.csproj", "{D3A7768C-D68B-4A80-815B-6E87E53901C4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RaspberryPiData.Core", "RaspberryPiData.Core\RaspberryPiData.Core.csproj", "{39E221F8-A41A-4421-B079-05A4C7FC2C94}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RaspberryPiData.IoT", "RaspberryPiData.IoT\RaspberryPiData.IoT.csproj", "{012CDDFF-DC9F-4530-AE0B-7FAEC2CE1DCB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RaspberryPiData.Services", "RaspberryPiData.Services\RaspberryPiData.Services.csproj", "{C1852095-9E83-4D97-9E5C-4BC64101AF5A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RaspberryPiData.DependencyInjection", "RaspberryPiData.DependencyInjection\RaspberryPiData.DependencyInjection.csproj", "{B8CC3F49-F0F5-4DA6-B75F-F7C4DC544376}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D3A7768C-D68B-4A80-815B-6E87E53901C4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D3A7768C-D68B-4A80-815B-6E87E53901C4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D3A7768C-D68B-4A80-815B-6E87E53901C4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D3A7768C-D68B-4A80-815B-6E87E53901C4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{39E221F8-A41A-4421-B079-05A4C7FC2C94}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{39E221F8-A41A-4421-B079-05A4C7FC2C94}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{39E221F8-A41A-4421-B079-05A4C7FC2C94}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{39E221F8-A41A-4421-B079-05A4C7FC2C94}.Release|Any CPU.Build.0 = Release|Any CPU
+		{012CDDFF-DC9F-4530-AE0B-7FAEC2CE1DCB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{012CDDFF-DC9F-4530-AE0B-7FAEC2CE1DCB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{012CDDFF-DC9F-4530-AE0B-7FAEC2CE1DCB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{012CDDFF-DC9F-4530-AE0B-7FAEC2CE1DCB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C1852095-9E83-4D97-9E5C-4BC64101AF5A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C1852095-9E83-4D97-9E5C-4BC64101AF5A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C1852095-9E83-4D97-9E5C-4BC64101AF5A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C1852095-9E83-4D97-9E5C-4BC64101AF5A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B8CC3F49-F0F5-4DA6-B75F-F7C4DC544376}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B8CC3F49-F0F5-4DA6-B75F-F7C4DC544376}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B8CC3F49-F0F5-4DA6-B75F-F7C4DC544376}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B8CC3F49-F0F5-4DA6-B75F-F7C4DC544376}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0C2F7160-367B-4D12-88E0-83289887CFC9}
+	EndGlobalSection
+EndGlobal
