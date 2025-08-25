@@ -55,6 +55,8 @@ namespace RaspberryPiData.Services
             catch (Exception e)
             {
                 Console.WriteLine(e.Message);
+                _dataAccess.StopReading();
+                await _dataAccess.StartReadingAsync();
             }
         }
     }

@@ -13,8 +13,6 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IRaspberryPiDataService, RaspberryPiDataService>();
 builder.Services.AddScoped<IDataNotifier, DataNotifier>();
 
-//builder.WebHost.UseUrls("http://192.168.254.242:7246");//todo
-
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())

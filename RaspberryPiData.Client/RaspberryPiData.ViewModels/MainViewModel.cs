@@ -2,6 +2,7 @@ using RaspberryPiData.Core.Models;
 using RaspberryPiData.Infrastructure.SignalR;
 using RaspberryPiData.ViewModels.MVVM;
 using System.ComponentModel;
+using System.Media;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 
@@ -12,6 +13,7 @@ namespace RaspberryPiData.ViewModels
         private readonly DataHubClient _dataHubClient;
         public event PropertyChangedEventHandler? PropertyChanged;
 
+        private bool _isNotificationAccepted;
         private bool _isTextBoxeaActive;
         private double _currentTemperature;
         private double _maxTemperature;
@@ -107,7 +109,7 @@ namespace RaspberryPiData.ViewModels
 
         private void OnTemperatureReceived(SensorData data)
         {
-            if (data.Data.TryGetValue("Temperature", out double value))
+            if (data.Data.TryGetValue("temperature", out double value))
             {
                 CurrentTemperature = value;
 
@@ -125,14 +127,25 @@ namespace RaspberryPiData.ViewModels
             if (CurrentTemperature > MaxTemperature)
             {
                 CurrentBackgroundColor = "#fcbb60";
+                if (!_isNotificationAccepted)
+                {
+                    SystemSounds.Beep.Play();
+                    _isNotificationAccepted = true; //todo
+                }
             }
             else if (CurrentTemperature < MinTemperature)
             {
                 CurrentBackgroundColor = "#60cdfc";
+                if (!_isNotificationAccepted)
+                {
+                    SystemSounds.Beep.Play();
+                    _isNotificationAccepted = true; //todo
+                }
             }
             else
             {
                 CurrentBackgroundColor = "#ffffff";
+                _isNotificationAccepted = false; //todo
             }
         }
 
