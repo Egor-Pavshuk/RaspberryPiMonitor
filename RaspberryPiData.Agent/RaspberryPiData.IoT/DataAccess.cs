@@ -1,4 +1,5 @@
 ﻿using Iot.Device.DHTxx;
+using Iot.Device.OneWire;
 using RaspberryPiData.Core.Interfaces;
 using RaspberryPiData.Core.Models;
 using UnitsNet;
@@ -39,7 +40,7 @@ namespace RaspberryPiData.IoT
             var sensorData = new SensorData()
             {
                 DeviceId = "0",
-                SensorType = "Dht11",
+                SensorType = "DS18B20",
                 TimeStamp = DateTime.Now,
             };
 #if DEBUG
@@ -52,29 +53,83 @@ namespace RaspberryPiData.IoT
                 await Task.Delay(2000, cancellationToken);
             }
 #else
-            using var dht11 = new Dht11(_pin);
+            string basePath = "/sys/bus/w1/devices/";
+            string deviceFolder = Directory.GetDirectories(basePath, "28-*")[0];
+            string tempFile = Path.Combine(deviceFolder, "w1_slave");
+
+            #region DS18B20
 
             while (!cancellationToken.IsCancellationRequested)
             {
                 try
                 {
-                    if (dht11.TryReadHumidity(out var humidity) && dht11.TryReadTemperature(out var temperature))
+                    string[] lines = File.ReadAllLines(tempFile);
+                    if (lines[0].Contains("YES"))
                     {
-                        sensorData.Data.Add("humidity", humidity.Value);
-                        sensorData.Data.Add("temperature", temperature.Value);
+                        int tempIndex = lines[1].IndexOf("t=");
+                        if (tempIndex != -1)
+                        {
+                            string tempStr = lines[1].Substring(tempIndex + 2);
+                            if (double.TryParse(tempStr, out double tempMilli))
+                            {
+                                double tempCelsius = tempMilli / 1000.0;
 
-                        DataReceived?.Invoke(sensorData);
-                    }
-                    else
-                    {
-                        Console.WriteLine("Error reading DHT sensor");
+                                if (sensorData.Data.ContainsKey("temperature"))
+                                {
+                                    sensorData.Data["temperature"] = tempCelsius;
+                                }
+                                else
+                                {
+                                    sensorData.Data.Add("temperature", tempCelsius);
+                                }
+                                DataReceived?.Invoke(sensorData);
+
+                                //Console.WriteLine("Temperature: {0}", tempCelsius);
+                            }
+                            else
+                            {
+                                Console.WriteLine("Error reading DS18B20 sensor");
+                            }
+                        }
                     }
                 }
-                catch (Exception)
-                { }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                }
 
                 await Task.Delay(2000, cancellationToken);
             }
+
+            #endregion
+
+            #region DHT11
+
+            //using var dht11 = new Dht11(_pin);
+
+            //while (!cancellationToken.IsCancellationRequested)
+            //{
+            //    try
+            //    {
+            //        if (dht11.TryReadHumidity(out var humidity) && dht11.TryReadTemperature(out var temperature))
+            //        {
+            //            sensorData.Data.Add("humidity", humidity.Value);
+            //            sensorData.Data.Add("temperature", temperature.Value);
+
+            //            DataReceived?.Invoke(sensorData);
+            //        }
+            //        else
+            //        {
+            //            Console.WriteLine("Error reading DHT sensor");
+            //        }
+            //    }
+            //    catch (Exception)
+            //    { }
+
+            //    await Task.Delay(2000, cancellationToken);
+            //}
+
+            #endregion
 #endif
         }
     }

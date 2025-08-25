@@ -6,7 +6,7 @@ using RaspberryPiData.IoT;
 using RaspberryPiData.Services;
 
 Configurations.AddConfiguration(Constants.ApiScheme, "http://");
-Configurations.AddConfiguration(Constants.ApiHost, "192.168.242.153:7246");
+Configurations.AddConfiguration(Constants.ApiHost, "192.168.0.13:7246");
 Configurations.AddConfiguration(Constants.ApiTemperaturePath, "api/data/sensordata");
 
 DependencyInjection.AddSingletonDependency<IDataAccess, DataAccess>();
